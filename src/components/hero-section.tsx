@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { siteConfig, heroRoles } from "@/lib/data";
 
 function useTypewriter(
@@ -65,6 +66,22 @@ export function HeroSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-8 h-32 w-32 overflow-hidden rounded-full border-2 border-accent/30 shadow-lg shadow-accent/10 sm:h-40 sm:w-40"
+        >
+          <Image
+            src="/sam-altman.jpg"
+            alt="Sam Altman — OpenAI CEO"
+            width={160}
+            height={160}
+            priority
+            className="h-full w-full object-cover"
+          />
+        </motion.div>
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -107,6 +124,15 @@ export function HeroSection() {
           <br />
           기업가치 $500B, 4억+ 사용자 — AI의 미래를 함께 만들어갈 파트너를
           찾습니다.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="mx-auto mb-8 rounded-lg border border-amber-400/30 bg-amber-50 px-4 py-2 text-sm text-amber-700 dark:border-amber-400/20 dark:bg-amber-950/30 dark:text-amber-300"
+        >
+          커서 학습을 위해 테스트 중인 페이지 입니다.
         </motion.p>
 
         <motion.div

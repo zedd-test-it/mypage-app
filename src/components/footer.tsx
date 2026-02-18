@@ -23,10 +23,23 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
-        <p className="text-sm text-foreground-secondary">
-          &copy; {new Date().getFullYear()} {siteConfig.nameEn}. All rights
-          reserved.
-        </p>
+        <div className="text-sm text-foreground-secondary">
+          <p>
+            &copy; {new Date().getFullYear()} {siteConfig.nameEn}. All rights
+            reserved.
+          </p>
+          <p className="mt-1 text-xs text-foreground-secondary/60">
+            Photo: TechCrunch /{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/2.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-accent"
+            >
+              CC BY 2.0
+            </a>
+          </p>
+        </div>
         <div className="flex items-center gap-3">
           {socialLinks.map((link) => {
             const Icon = link.icon;
