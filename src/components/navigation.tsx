@@ -58,7 +58,6 @@ export function Navigation() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 h-16 md:h-20">
-        {/* Logo */}
         <a
           href="#hero"
           onClick={(e) => {
@@ -67,11 +66,10 @@ export function Navigation() {
           }}
           className="text-lg font-bold tracking-tight text-foreground"
         >
-          {siteConfig.name}
+          {siteConfig.nameEn}
           <span className="text-accent">.</span>
         </a>
 
-        {/* Desktop Nav */}
         <ul className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (
             <li key={item.href}>
@@ -92,7 +90,11 @@ export function Navigation() {
                   <motion.span
                     layoutId="activeSection"
                     className="absolute inset-0 rounded-lg bg-accent/8"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 30,
+                    }}
                   />
                 )}
               </a>
@@ -100,9 +102,7 @@ export function Navigation() {
           ))}
         </ul>
 
-        {/* Right side */}
         <div className="flex items-center gap-2">
-          {/* Theme toggle */}
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -113,7 +113,6 @@ export function Navigation() {
             </button>
           )}
 
-          {/* CTA */}
           <a
             href="#contact"
             onClick={(e) => {
@@ -122,10 +121,9 @@ export function Navigation() {
             }}
             className="hidden md:inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg bg-accent text-white hover:bg-accent-hover transition-colors"
           >
-            연락하기
+            투자 문의
           </a>
 
-          {/* Mobile menu toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="flex md:hidden h-9 w-9 items-center justify-center rounded-lg text-foreground-secondary hover:text-foreground hover:bg-accent/8 transition-colors"
@@ -136,7 +134,6 @@ export function Navigation() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -173,7 +170,7 @@ export function Navigation() {
                   }}
                   className="block mt-2 px-4 py-3 text-sm font-medium text-center rounded-lg bg-accent text-white"
                 >
-                  연락하기
+                  투자 문의
                 </a>
               </li>
             </ul>

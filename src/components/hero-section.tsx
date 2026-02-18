@@ -2,10 +2,15 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { siteConfig, heroRoles } from "@/lib/data";
 
-function useTypewriter(words: string[], typingSpeed = 80, deletingSpeed = 40, pauseTime = 2000) {
+function useTypewriter(
+  words: string[],
+  typingSpeed = 80,
+  deletingSpeed = 40,
+  pauseTime = 2000
+) {
   const [displayText, setDisplayText] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -46,13 +51,11 @@ export function HeroSection() {
       id="hero"
       className="relative flex min-h-screen items-center justify-center overflow-hidden"
     >
-      {/* Background gradient blobs */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/5 blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 h-[400px] w-[400px] translate-x-1/2 translate-y-1/2 rounded-full bg-violet-500/5 blur-[120px]" />
+        <div className="absolute top-1/4 left-1/4 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/8 blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 h-[400px] w-[400px] translate-x-1/2 translate-y-1/2 rounded-full bg-teal-500/6 blur-[120px]" />
       </div>
 
-      {/* Grid pattern overlay */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.015] dark:opacity-[0.03]"
         style={{
@@ -66,9 +69,9 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-6 font-mono text-sm tracking-widest text-accent"
+          className="mb-6 font-mono text-sm tracking-widest text-accent uppercase"
         >
-          안녕하세요, 반갑습니다
+          Shaping the Future of AI
         </motion.p>
 
         <motion.h1
@@ -78,7 +81,7 @@ export function HeroSection() {
           className="mb-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-7xl"
         >
           저는{" "}
-          <span className="bg-gradient-to-r from-accent to-violet-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-emerald-500 to-teal-400 bg-clip-text text-transparent">
             {siteConfig.name}
           </span>
           입니다
@@ -102,7 +105,8 @@ export function HeroSection() {
         >
           {siteConfig.description}
           <br />
-          직관적이고 빠른 웹 경험을 만드는 데 집중합니다.
+          기업가치 $500B, 4억+ 사용자 — AI의 미래를 함께 만들어갈 파트너를
+          찾습니다.
         </motion.p>
 
         <motion.div
@@ -112,27 +116,33 @@ export function HeroSection() {
           className="flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <a
-            href="#projects"
+            href="#ventures"
             onClick={(e) => {
               e.preventDefault();
-              document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
+              document
+                .querySelector("#ventures")
+                ?.scrollIntoView({ behavior: "smooth" });
             }}
             className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white transition-all hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/20"
           >
-            프로젝트 보기
-            <ArrowDown size={16} />
+            투자 기회 살펴보기
+            <ArrowRight size={16} />
           </a>
           <a
-            href="/resume.pdf"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .querySelector("#contact")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
             className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
           >
-            <FileText size={16} />
-            이력서 다운로드
+            미팅 요청
           </a>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

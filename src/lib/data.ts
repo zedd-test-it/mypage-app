@@ -1,103 +1,142 @@
 export const siteConfig = {
-  name: "홍길동",
-  title: "Frontend Developer",
-  email: "hello@gildong.dev",
-  location: "서울, 대한민국",
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
+  name: "샘 알트먼",
+  nameEn: "Sam Altman",
+  title: "CEO of OpenAI",
+  email: "partnerships@openai.com",
+  location: "San Francisco, California",
+  github: "https://github.com/openai",
+  linkedin: "https://linkedin.com/in/samaltman",
+  twitter: "https://x.com/sama",
   description:
-    "사용자 경험에 진심인 프론트엔드 개발자입니다. 직관적이고 아름다운 웹을 만듭니다.",
+    "인공지능의 미래를 설계하는 비전가이자 연쇄 창업가. OpenAI를 이끌며 안전한 AGI 실현을 향해 나아가고 있습니다.",
 };
 
 export const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
+  { label: "Vision", href: "#vision" },
+  { label: "Track Record", href: "#track-record" },
+  { label: "Journey", href: "#journey" },
+  { label: "Ventures", href: "#ventures" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const heroRoles = [
-  "프론트엔드 개발자",
-  "UI 엔지니어",
-  "웹 퍼포먼스 전문가",
+  "OpenAI CEO",
+  "AI 비전가",
+  "연쇄 창업가",
+  "기술 투자자",
 ];
 
-export const aboutDescription = `7년차 프론트엔드 개발자로, 사용자 중심의 웹 경험을 만드는 데 열정을 가지고 있습니다.
+export const visionDescription = `인공지능은 인류 역사상 가장 혁신적인 기술입니다. OpenAI는 안전하고 유익한 범용 인공지능(AGI)을 개발하여, 모든 인류가 그 혜택을 누릴 수 있도록 하는 것을 목표로 합니다.
 
-복잡한 비즈니스 요구사항을 직관적인 인터페이스로 풀어내는 것을 좋아하며, 
-성능 최적화와 접근성을 항상 고려합니다. 
-팀과 함께 성장하는 환경에서 최고의 결과물을 만들어냅니다.`;
+우리는 이미 ChatGPT를 통해 AI가 일상과 산업을 어떻게 변화시킬 수 있는지를 증명했습니다. 이제 다음 단계로 나아갈 준비가 되어 있으며, 이 여정을 함께할 파트너를 찾고 있습니다.`;
 
-export const aboutValues = [
+export const visionValues = [
   {
-    icon: "Users" as const,
-    title: "사용자 중심",
+    icon: "Brain" as const,
+    title: "AGI 실현",
     description:
-      "기술이 아닌 사용자의 관점에서 시작합니다. 직관적이고 접근 가능한 인터페이스를 설계합니다.",
+      "안전하고 유익한 범용 인공지능 개발을 통해 인류의 가장 큰 도전 과제를 해결합니다.",
   },
   {
-    icon: "Code2" as const,
-    title: "클린 코드",
+    icon: "Shield" as const,
+    title: "AI 안전성",
     description:
-      "읽기 쉽고 유지보수 가능한 코드를 작성합니다. 확장성과 재사용성을 항상 고려합니다.",
+      "책임 있는 AI 개발을 최우선으로 하며, 안전성 연구에 지속적으로 투자합니다.",
   },
   {
-    icon: "TrendingUp" as const,
-    title: "지속 성장",
+    icon: "Globe" as const,
+    title: "보편적 접근",
     description:
-      "새로운 기술과 패턴을 꾸준히 학습합니다. 팀과 함께 성장하는 것을 추구합니다.",
+      "AI의 혜택이 특정 기업이나 국가가 아닌, 전 인류에게 돌아갈 수 있도록 합니다.",
   },
 ];
 
 export const stats = [
-  { label: "경력 연수", value: 7, suffix: "년+" },
-  { label: "완료 프로젝트", value: 30, suffix: "개+" },
-  { label: "기술 스택", value: 15, suffix: "개+" },
+  { label: "기업가치 (2025)", value: 500, suffix: "B", prefix: "$" },
+  { label: "누적 투자 유치", value: 57, suffix: "B+", prefix: "$" },
+  { label: "ChatGPT 주간 사용자", value: 400, suffix: "M+" },
+  { label: "기업 고객", value: 2, suffix: "M+" },
 ];
 
-export interface Skill {
-  name: string;
-  level: number;
+export interface Competency {
+  icon: string;
+  title: string;
   description: string;
+  highlights: string[];
 }
 
-export interface SkillCategory {
-  name: string;
-  skills: Skill[];
-}
-
-export const skillCategories: SkillCategory[] = [
+export const competencies: Competency[] = [
   {
-    name: "Frontend",
-    skills: [
-      { name: "React", level: 95, description: "5년+ 실무 경험" },
-      { name: "Next.js", level: 90, description: "3년+ 실무 경험" },
-      { name: "TypeScript", level: 92, description: "4년+ 실무 경험" },
-      { name: "JavaScript", level: 95, description: "7년+ 실무 경험" },
-      { name: "Tailwind CSS", level: 88, description: "3년+ 실무 경험" },
-      { name: "HTML/CSS", level: 95, description: "7년+ 실무 경험" },
+    icon: "Brain",
+    title: "AI & 기술 리더십",
+    description:
+      "세계 최고의 AI 연구 조직을 이끌며, ChatGPT·GPT-4·DALL·E 등 혁신 제품을 연속 출시",
+    highlights: [
+      "ChatGPT: 역사상 가장 빠르게 성장한 소비자 앱",
+      "GPT-4o: 멀티모달 AI의 새로운 기준",
+      "DALL·E 3: AI 이미지 생성의 새로운 패러다임",
     ],
   },
   {
-    name: "Backend",
-    skills: [
-      { name: "Node.js", level: 78, description: "4년+ 실무 경험" },
-      { name: "Express", level: 75, description: "3년+ 실무 경험" },
-      { name: "PostgreSQL", level: 70, description: "3년+ 실무 경험" },
-      { name: "REST API", level: 85, description: "5년+ 실무 경험" },
-      { name: "GraphQL", level: 65, description: "2년+ 실무 경험" },
+    icon: "Rocket",
+    title: "스타트업 생태계",
+    description:
+      "Y Combinator 사장으로서 4,000+ 스타트업을 육성하고 실리콘밸리 혁신 생태계를 주도",
+    highlights: [
+      "Airbnb, Stripe, DoorDash 등 유니콘 다수 배출",
+      "YC Continuity Fund 설립으로 후속 투자 체계 구축",
+      "글로벌 스타트업 액셀러레이션 모델 혁신",
     ],
   },
   {
-    name: "DevOps & Tools",
-    skills: [
-      { name: "Git", level: 90, description: "7년+ 실무 경험" },
-      { name: "Docker", level: 65, description: "2년+ 실무 경험" },
-      { name: "AWS", level: 60, description: "2년+ 실무 경험" },
-      { name: "CI/CD", level: 72, description: "3년+ 실무 경험" },
-      { name: "Figma", level: 78, description: "3년+ 디자인 협업" },
+    icon: "TrendingUp",
+    title: "전략적 투자 & 사업 개발",
+    description:
+      "에너지, 핀테크, 바이오 등 혁신 분야에 전략적 투자 및 포트폴리오 구축",
+    highlights: [
+      "Helion Energy: 상용 핵융합 에너지 선도 기업",
+      "Oklo: 차세대 소형 원자로(SMR) 개발",
+      "Worldcoin: AI 시대의 디지털 아이덴티티",
     ],
+  },
+];
+
+export interface FundingMilestone {
+  date: string;
+  event: string;
+  amount?: string;
+  valuation?: string;
+}
+
+export const fundingMilestones: FundingMilestone[] = [
+  { date: "2025.12", event: "기업가치 평가", valuation: "$500B" },
+  {
+    date: "2025.03",
+    event: "Series F",
+    amount: "$40B",
+    valuation: "$300B",
+  },
+  {
+    date: "2024.10",
+    event: "Series E",
+    amount: "$6.6B",
+    valuation: "$157B",
+  },
+  {
+    date: "2024.02",
+    event: "기업가치 평가",
+    valuation: "$86B",
+  },
+  {
+    date: "2023.01",
+    event: "Microsoft 전략 투자",
+    amount: "$10B",
+    valuation: "$29B",
+  },
+  {
+    date: "2021",
+    event: "Series C",
+    amount: "$2B",
   },
 ];
 
@@ -110,35 +149,46 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    period: "2022.03 — 현재",
-    company: "테크스타트업 Alpha",
-    role: "시니어 프론트엔드 개발자",
+    period: "2019 — 현재",
+    company: "OpenAI",
+    role: "CEO (최고경영자)",
     achievements: [
-      "Next.js 기반 SaaS 플랫폼 프론트엔드 아키텍처 설계 및 개발 리드",
-      "공용 디자인 시스템 구축으로 UI 개발 생산성 40% 향상",
-      "Core Web Vitals 최적화 — LCP 3.2s → 1.8s 개선",
-      "주니어 개발자 3명 멘토링 및 코드 리뷰 프로세스 정립",
+      "ChatGPT 출시 — 2개월 만에 1억 사용자 돌파, 역사상 가장 빠른 소비자 앱 성장",
+      "기업가치 $500B 달성, 누적 $57B+ 투자 유치 주도",
+      "GPT-4, GPT-4o, o1, o3, DALL·E 3 등 혁신 제품 연속 출시",
+      "Microsoft와 $13B 규모 전략적 파트너십 체결",
+      "2023년 이사회 위기를 5일 만에 극복, 조직 안정화 및 성장 가속",
     ],
   },
   {
-    period: "2020.01 — 2022.02",
-    company: "IT서비스 기업 Beta",
-    role: "프론트엔드 개발자",
+    period: "2014 — 2019",
+    company: "Y Combinator",
+    role: "사장 (President)",
     achievements: [
-      "React + TypeScript 기반 B2B 관리자 대시보드 신규 개발",
-      "실시간 데이터 시각화 모듈 설계 및 구현 (D3.js, WebSocket)",
-      "레거시 jQuery 프로젝트 → React 마이그레이션 주도",
-      "E2E 테스트 도입으로 배포 안정성 대폭 향상",
+      "세계 최대 스타트업 액셀러레이터 총괄 경영",
+      "배치당 투자 기업 수 및 투자 규모 대폭 확대",
+      "Airbnb, Stripe, DoorDash 등 유니콘 기업 다수 배출 지원",
+      "YC Continuity Fund 설립으로 성장 단계 후속 투자 체계 구축",
     ],
   },
   {
-    period: "2018.06 — 2019.12",
-    company: "웹 에이전시 Gamma",
-    role: "주니어 웹 개발자",
+    period: "2011 — 2014",
+    company: "Y Combinator",
+    role: "파트너 (Partner)",
     achievements: [
-      "기업 웹사이트 및 랜딩페이지 15건+ 개발·납품",
-      "반응형 웹 디자인 및 크로스브라우저 호환성 확보",
-      "WordPress 커스텀 테마 및 플러그인 개발",
+      "초기 단계 스타트업 멘토링 및 투자 심사 참여",
+      "스타트업 성장 전략 자문 및 실리콘밸리 네트워크 연결",
+      "YC 프로그램 구조 개선 및 글로벌 확장 기여",
+    ],
+  },
+  {
+    period: "2005 — 2012",
+    company: "Loopt",
+    role: "공동 창업자 & CEO",
+    achievements: [
+      "스탠포드 중퇴 후 위치 기반 소셜 네트워킹 앱 창업 (Y Combinator 1기)",
+      "$30M+ 벤처캐피탈 투자 유치",
+      "Green Dot Corporation에 $43.4M에 인수 합병 성사",
     ],
   },
 ];
@@ -152,126 +202,126 @@ export interface Project {
   techStack: string[];
   role: string;
   highlights: string[];
-  github: string;
+  website: string;
   demo: string;
   gradient: string;
 }
 
-export const projectCategories = ["전체", "웹앱", "라이브러리", "오픈소스"];
+export const projectCategories = ["전체", "AI", "에너지", "기타"];
 
 export const projects: Project[] = [
   {
     id: 1,
-    title: "커머스 플랫폼 리뉴얼",
-    summary: "대규모 이커머스 플랫폼 프론트엔드 전면 재구축",
+    title: "OpenAI / ChatGPT",
+    summary: "세계 최고의 AI 연구 기업 및 역사상 가장 빠르게 성장한 AI 서비스",
     description:
-      "기존 레거시 시스템을 Next.js 기반으로 전면 재구축한 프로젝트입니다. SSR 도입으로 초기 로딩 속도를 60% 개선하고, 컴포넌트 기반 디자인 시스템을 구축하여 개발 생산성을 크게 향상시켰습니다.",
-    category: "웹앱",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand"],
-    role: "프론트엔드 리드",
+      "OpenAI는 안전하고 유익한 AGI 개발을 목표로 하는 AI 연구 기업입니다. 대표 제품 ChatGPT는 출시 2개월 만에 1억 사용자를 돌파하며 AI 산업의 새로운 장을 열었습니다. GPT-4, DALL·E, Whisper, Codex 등 다양한 AI 모델을 개발·배포하고 있습니다.",
+    category: "AI",
+    techStack: ["GPT-4o", "DALL·E 3", "Whisper", "Codex"],
+    role: "CEO & 공동 창업자",
     highlights: [
-      "SSR/SSG 하이브리드 렌더링 전략 설계",
-      "디자인 시스템 30+ 컴포넌트 구축",
-      "Lighthouse 성능 점수 95점 달성",
-      "일 평균 MAU 50만 서비스 안정 운영",
+      "기업가치 $500B — 세계 최고 가치 스타트업",
+      "ChatGPT 주간 활성 사용자 4억 명+",
+      "Microsoft와 $13B 전략적 파트너십",
+      "Fortune 500 기업 92%+ OpenAI 제품 사용",
     ],
-    github: "https://github.com",
-    demo: "https://example.com",
-    gradient: "from-blue-500 to-cyan-400",
-  },
-  {
-    id: 2,
-    title: "실시간 협업 대시보드",
-    summary: "WebSocket 기반 실시간 데이터 시각화 대시보드",
-    description:
-      "팀 단위 실시간 협업이 가능한 대시보드를 개발했습니다. WebSocket을 활용한 실시간 데이터 동기화와 D3.js 기반 인터랙티브 차트를 구현하여 데이터 기반 의사결정을 지원합니다.",
-    category: "웹앱",
-    techStack: ["React", "D3.js", "WebSocket", "Node.js"],
-    role: "풀스택 개발",
-    highlights: [
-      "실시간 데이터 동기화 (지연 < 100ms)",
-      "커스텀 차트 컴포넌트 12종 개발",
-      "드래그 앤 드롭 레이아웃 커스터마이징",
-      "팀 내 도입 후 리포팅 시간 50% 단축",
-    ],
-    github: "https://github.com",
-    demo: "https://example.com",
-    gradient: "from-violet-500 to-purple-400",
-  },
-  {
-    id: 3,
-    title: "UI 컴포넌트 라이브러리",
-    summary: "사내 공용 React 컴포넌트 라이브러리 구축",
-    description:
-      "팀 전체가 사용하는 공용 UI 컴포넌트 라이브러리를 설계·개발했습니다. Storybook 기반 문서화, 자동 시각적 회귀 테스트, npm 패키지 배포 파이프라인을 구축했습니다.",
-    category: "라이브러리",
-    techStack: ["React", "TypeScript", "Storybook", "Rollup"],
-    role: "라이브러리 설계·개발",
-    highlights: [
-      "30+ 재사용 컴포넌트 설계 및 구현",
-      "Storybook 기반 인터랙티브 문서화",
-      "시각적 회귀 테스트 자동화 (Chromatic)",
-      "사내 5개 프로젝트에서 활용",
-    ],
-    github: "https://github.com",
-    demo: "https://example.com",
-    gradient: "from-orange-500 to-amber-400",
-  },
-  {
-    id: 4,
-    title: "오픈소스 Form 빌더",
-    summary: "JSON 스키마 기반 동적 폼 생성 라이브러리",
-    description:
-      "JSON 스키마만으로 복잡한 폼을 자동 생성하는 오픈소스 라이브러리입니다. 유효성 검증, 조건부 필드, 커스텀 위젯 등을 지원하며 GitHub Stars 500+를 달성했습니다.",
-    category: "오픈소스",
-    techStack: ["TypeScript", "React", "Zod", "npm"],
-    role: "메인테이너",
-    highlights: [
-      "GitHub Stars 500+ 달성",
-      "npm 주간 다운로드 2,000+",
-      "커뮤니티 컨트리뷰터 15명+ 관리",
-      "TypeScript 100% 타입 안전성",
-    ],
-    github: "https://github.com",
-    demo: "https://example.com",
+    website: "https://openai.com",
+    demo: "https://chat.openai.com",
     gradient: "from-emerald-500 to-teal-400",
   },
   {
-    id: 5,
-    title: "포트폴리오 웹사이트",
-    summary: "Next.js 기반 개인 포트폴리오 & 블로그",
+    id: 2,
+    title: "GPT & AI 모델 플랫폼",
+    summary: "개발자와 기업을 위한 세계 최고 성능의 AI API 플랫폼",
     description:
-      "현재 보고 계신 이 웹사이트입니다. Next.js App Router, Tailwind CSS, Framer Motion을 활용하여 성능과 디자인을 모두 잡았습니다.",
-    category: "웹앱",
-    techStack: ["Next.js", "Tailwind CSS", "Framer Motion", "Vercel"],
-    role: "기획·디자인·개발",
+      "GPT-4o, o1, o3 등 최첨단 대규모 언어모델과 DALL·E, Whisper 등 멀티모달 AI를 API로 제공합니다. 전 세계 200만+ 기업 고객이 OpenAI API를 활용하여 AI 기반 서비스를 구축하고 있습니다.",
+    category: "AI",
+    techStack: ["LLM", "멀티모달 AI", "API 플랫폼", "엔터프라이즈"],
+    role: "CEO",
     highlights: [
-      "Lighthouse 성능 98점",
-      "다크/라이트 모드 지원",
-      "모바일 퍼스트 반응형 디자인",
-      "Framer Motion 스크롤 애니메이션",
+      "200만+ 기업 고객 활용",
+      "분당 10억+ 토큰 처리",
+      "연 매출 $100B+ 전망 (2026)",
+      "GPT Store: AI 앱 생태계 구축",
     ],
-    github: "https://github.com",
-    demo: "#",
-    gradient: "from-pink-500 to-rose-400",
+    website: "https://platform.openai.com",
+    demo: "https://platform.openai.com",
+    gradient: "from-blue-500 to-cyan-400",
+  },
+  {
+    id: 3,
+    title: "Helion Energy",
+    summary: "세계 최초 상용 핵융합 발전을 목표로 하는 클린에너지 기업",
+    description:
+      "Helion Energy는 상용 핵융합 발전소 건설을 목표로 하는 차세대 에너지 기업입니다. 무한하고 깨끗한 에너지원인 핵융합을 현실로 만들어, 기후 변화 대응과 AI 인프라의 에너지 수요에 대응합니다.",
+    category: "에너지",
+    techStack: ["핵융합", "플라즈마 물리", "전력 시스템", "클린에너지"],
+    role: "이사회 의장 (전)",
+    highlights: [
+      "Microsoft와 세계 최초 핵융합 전력 구매 계약",
+      "$5B+ 투자 유치",
+      "2028년 상용 발전 목표",
+      "AI 데이터센터 전력 공급 계획",
+    ],
+    website: "https://www.helionenergy.com",
+    demo: "https://www.helionenergy.com",
+    gradient: "from-cyan-500 to-sky-400",
+  },
+  {
+    id: 4,
+    title: "Worldcoin (World)",
+    summary: "AI 시대의 글로벌 디지털 아이덴티티 및 금융 네트워크",
+    description:
+      "Worldcoin은 홍채 인식 기반의 디지털 아이덴티티 시스템과 글로벌 금융 네트워크를 구축하는 프로젝트입니다. AI가 보편화되는 시대에 인간 고유성을 증명하고 경제적 기회를 공평하게 제공합니다.",
+    category: "기타",
+    techStack: ["블록체인", "생체인증", "분산 시스템", "암호화폐"],
+    role: "공동 창업자",
+    highlights: [
+      "전 세계 수백만 명 Orb 인증 완료",
+      "AI 시대의 인간 고유성 증명 (Proof of Personhood)",
+      "글로벌 UBI(보편적 기본소득) 실험",
+      "다수 국가에서 서비스 운영 중",
+    ],
+    website: "https://world.org",
+    demo: "https://world.org",
+    gradient: "from-violet-500 to-purple-400",
+  },
+  {
+    id: 5,
+    title: "Oklo",
+    summary: "차세대 소형 모듈러 원자로(SMR) 클린에너지 기업",
+    description:
+      "Oklo는 소형 고속 핵분열 원자로를 개발하는 클린에너지 기업입니다. 안전하고 경제적인 원자력 에너지로 AI 데이터센터와 지역 사회에 안정적인 무탄소 전력을 공급합니다. NYSE에 상장되었습니다.",
+    category: "에너지",
+    techStack: ["핵분열", "SMR", "클린에너지", "전력 인프라"],
+    role: "이사회 의장 (전)",
+    highlights: [
+      "NYSE 상장 (SPAC 합병)",
+      "미 에너지부 연료 재활용 승인 획득",
+      "AI 데이터센터 전력 공급 계약 확보",
+      "2026년 첫 상용 원자로 가동 목표",
+    ],
+    website: "https://oklo.com",
+    demo: "https://oklo.com",
+    gradient: "from-rose-500 to-pink-400",
   },
   {
     id: 6,
-    title: "마크다운 에디터",
-    summary: "실시간 미리보기 지원 웹 기반 마크다운 에디터",
+    title: "Loopt",
+    summary: "Y Combinator 1기 기업, 모바일 위치 기반 소셜 네트워킹의 선구자",
     description:
-      "웹 기반 마크다운 에디터로, 실시간 미리보기, 신택스 하이라이팅, 이미지 드래그 앤 드롭, 내보내기 기능을 제공합니다. 오프라인에서도 작동하는 PWA로 구현했습니다.",
-    category: "오픈소스",
-    techStack: ["React", "CodeMirror", "Marked", "PWA"],
-    role: "풀스택 개발",
+      "2005년 스탠포드 중퇴 후 공동 창업한 최초의 위치 기반 소셜 네트워킹 앱입니다. GPS를 활용한 모바일 소셜 서비스의 선구자로, $30M+ 투자를 유치하고 2012년 Green Dot Corporation에 $43.4M에 인수되었습니다.",
+    category: "기타",
+    techStack: ["모바일", "GPS", "소셜 네트워크", "위치 서비스"],
+    role: "공동 창업자 & CEO",
     highlights: [
-      "PWA 오프라인 지원",
-      "실시간 마크다운 렌더링",
-      "이미지 드래그 앤 드롭 업로드",
-      "PDF/HTML 내보내기 기능",
+      "$30M+ 벤처캐피탈 투자 유치",
+      "Y Combinator 최초 배치 기업",
+      "모바일 위치 기반 서비스의 선구자",
+      "Green Dot Corporation에 $43.4M에 인수",
     ],
-    github: "https://github.com",
-    demo: "https://example.com",
-    gradient: "from-sky-500 to-indigo-400",
+    website: "#",
+    demo: "#",
+    gradient: "from-amber-500 to-orange-400",
   },
 ];

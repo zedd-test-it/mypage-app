@@ -14,20 +14,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "홍길동 | Frontend Developer",
+  title: "Sam Altman | CEO of OpenAI — Shaping the Future of AI",
   description:
-    "사용자 경험에 진심인 프론트엔드 개발자 홍길동의 포트폴리오입니다. React, Next.js, TypeScript 전문.",
+    "Sam Altman — OpenAI CEO, 연쇄 창업가, AI 비전가. AGI 실현을 향한 비전과 투자 기회를 소개합니다.",
   keywords: [
-    "프론트엔드 개발자",
-    "포트폴리오",
-    "React",
-    "Next.js",
-    "TypeScript",
+    "Sam Altman",
+    "OpenAI",
+    "ChatGPT",
+    "AI 투자",
+    "AGI",
+    "인공지능",
+    "벤처캐피탈",
   ],
   openGraph: {
-    title: "홍길동 | Frontend Developer",
+    title: "Sam Altman | CEO of OpenAI",
     description:
-      "사용자 경험에 진심인 프론트엔드 개발자 홍길동의 포트폴리오입니다.",
+      "OpenAI CEO 샘 알트먼의 비전, 성과, 그리고 투자 기회를 소개합니다.",
     type: "website",
   },
 };

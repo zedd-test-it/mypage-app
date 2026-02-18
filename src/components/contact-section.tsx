@@ -5,13 +5,33 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Mail, MapPin, Github, Linkedin, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Linkedin,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
 import { siteConfig } from "@/lib/data";
 
+const XIcon = ({ size = 18 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
 const contactSchema = z.object({
-  name: z.string().min(2, "이름을 2자 이상 입력해주세요."),
+  organization: z.string().min(2, "소속/조직명을 2자 이상 입력해주세요."),
   email: z.string().email("올바른 이메일 주소를 입력해주세요."),
-  subject: z.string().min(2, "제목을 2자 이상 입력해주세요."),
+  interest: z.string().min(2, "관심 분야를 2자 이상 입력해주세요."),
   message: z.string().min(10, "메시지를 10자 이상 입력해주세요."),
   honeypot: z.string().max(0),
 });
@@ -19,7 +39,9 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 export function ContactSection() {
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
 
   const {
     register,
@@ -34,8 +56,6 @@ export function ContactSection() {
   async function onSubmit(data: ContactFormData) {
     if (data.honeypot) return;
     setSubmitStatus("loading");
-
-    // 실제 이메일 발송 로직은 API 엔드포인트 연결 시 교체
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setSubmitStatus("success");
     reset();
@@ -43,10 +63,18 @@ export function ContactSection() {
   }
 
   const contactInfo = [
-    { icon: Mail, label: siteConfig.email, href: `mailto:${siteConfig.email}` },
+    {
+      icon: Mail,
+      label: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+    },
     { icon: MapPin, label: siteConfig.location, href: null },
-    { icon: Github, label: "GitHub", href: siteConfig.github },
-    { icon: Linkedin, label: "LinkedIn", href: siteConfig.linkedin },
+    {
+      icon: XIcon,
+      label: "@sama",
+      href: siteConfig.twitter,
+    },
+    { icon: Linkedin, label: "Sam Altman", href: siteConfig.linkedin },
   ];
 
   const inputBaseClass =
@@ -55,7 +83,6 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-24 bg-background-secondary md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -65,15 +92,15 @@ export function ContactSection() {
         >
           <p className="mb-3 font-mono text-sm text-accent">// Contact</p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            연락하기
+            투자 문의
           </h2>
           <p className="mt-4 max-w-lg text-base text-foreground-secondary">
-            프로젝트 협업이나 채용 관련 문의를 환영합니다. 아래 폼을 통해 편하게 연락해주세요.
+            투자 파트너십, 사업 제안, 또는 협업에 관심이 있으시면 아래 양식을
+            통해 연락해주세요.
           </p>
         </motion.div>
 
         <div className="grid gap-12 md:grid-cols-5">
-          {/* Left — contact info */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -98,8 +125,14 @@ export function ContactSection() {
                 <a
                   key={item.label}
                   href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  target={
+                    item.href.startsWith("http") ? "_blank" : undefined
+                  }
+                  rel={
+                    item.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
                 >
                   {content}
                 </a>
@@ -109,7 +142,6 @@ export function ContactSection() {
             })}
           </motion.div>
 
-          {/* Right — contact form */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -121,86 +153,108 @@ export function ContactSection() {
               onSubmit={handleSubmit(onSubmit)}
               className="rounded-xl border border-border bg-card p-6 sm:p-8"
             >
-              {/* Honeypot field */}
               <div className="hidden" aria-hidden="true">
-                <input tabIndex={-1} autoComplete="off" {...register("honeypot")} />
+                <input
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register("honeypot")}
+                />
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
-                {/* Name */}
                 <div>
-                  <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-foreground">
-                    이름
+                  <label
+                    htmlFor="organization"
+                    className="mb-1.5 block text-sm font-medium text-foreground"
+                  >
+                    소속 / 조직명
                   </label>
                   <input
-                    id="name"
-                    placeholder="홍길동"
-                    className={`${inputBaseClass} ${errors.name ? "border-red-400 focus:border-red-400 focus:ring-red-400/30" : ""}`}
-                    {...register("name")}
+                    id="organization"
+                    placeholder="투자사 또는 기업명"
+                    className={`${inputBaseClass} ${errors.organization ? "border-red-400 focus:border-red-400 focus:ring-red-400/30" : ""}`}
+                    {...register("organization")}
                   />
-                  {errors.name && (
-                    <p className="mt-1 text-xs text-red-400">{errors.name.message}</p>
+                  {errors.organization && (
+                    <p className="mt-1 text-xs text-red-400">
+                      {errors.organization.message}
+                    </p>
                   )}
                 </div>
 
-                {/* Email */}
                 <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-foreground">
+                  <label
+                    htmlFor="email"
+                    className="mb-1.5 block text-sm font-medium text-foreground"
+                  >
                     이메일
                   </label>
                   <input
                     id="email"
                     type="email"
-                    placeholder="hello@example.com"
+                    placeholder="contact@company.com"
                     className={`${inputBaseClass} ${errors.email ? "border-red-400 focus:border-red-400 focus:ring-red-400/30" : ""}`}
                     {...register("email")}
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>
+                    <p className="mt-1 text-xs text-red-400">
+                      {errors.email.message}
+                    </p>
                   )}
                 </div>
               </div>
 
-              {/* Subject */}
               <div className="mt-5">
-                <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-foreground">
-                  제목
+                <label
+                  htmlFor="interest"
+                  className="mb-1.5 block text-sm font-medium text-foreground"
+                >
+                  관심 분야
                 </label>
                 <input
-                  id="subject"
-                  placeholder="프로젝트 협업 문의"
-                  className={`${inputBaseClass} ${errors.subject ? "border-red-400 focus:border-red-400 focus:ring-red-400/30" : ""}`}
-                  {...register("subject")}
+                  id="interest"
+                  placeholder="AI 투자, 에너지, 파트너십 등"
+                  className={`${inputBaseClass} ${errors.interest ? "border-red-400 focus:border-red-400 focus:ring-red-400/30" : ""}`}
+                  {...register("interest")}
                 />
-                {errors.subject && (
-                  <p className="mt-1 text-xs text-red-400">{errors.subject.message}</p>
+                {errors.interest && (
+                  <p className="mt-1 text-xs text-red-400">
+                    {errors.interest.message}
+                  </p>
                 )}
               </div>
 
-              {/* Message */}
               <div className="mt-5">
-                <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-foreground">
+                <label
+                  htmlFor="message"
+                  className="mb-1.5 block text-sm font-medium text-foreground"
+                >
                   메시지
                 </label>
                 <textarea
                   id="message"
                   rows={5}
-                  placeholder="문의 내용을 작성해주세요."
+                  placeholder="투자 제안이나 협업 내용을 작성해주세요."
                   className={`${inputBaseClass} resize-none ${errors.message ? "border-red-400 focus:border-red-400 focus:ring-red-400/30" : ""}`}
                   {...register("message")}
                 />
                 {errors.message && (
-                  <p className="mt-1 text-xs text-red-400">{errors.message.message}</p>
+                  <p className="mt-1 text-xs text-red-400">
+                    {errors.message.message}
+                  </p>
                 )}
               </div>
 
-              {/* Submit button */}
               <button
                 type="submit"
-                disabled={submitStatus === "loading" || submitStatus === "success"}
+                disabled={
+                  submitStatus === "loading" || submitStatus === "success"
+                }
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white transition-all hover:bg-accent-hover disabled:opacity-60 disabled:cursor-not-allowed sm:w-auto"
               >
-                {submitStatus === "loading" && <Loader2 size={16} className="animate-spin" />}
+                {submitStatus === "loading" && (
+                  <Loader2 size={16} className="animate-spin" />
+                )}
                 {submitStatus === "success" && <CheckCircle2 size={16} />}
                 {submitStatus === "error" && <AlertCircle size={16} />}
                 {submitStatus === "idle" && <Send size={16} />}
@@ -210,7 +264,7 @@ export function ContactSection() {
                     ? "전송 완료!"
                     : submitStatus === "error"
                       ? "전송 실패"
-                      : "전송하기"}
+                      : "제안서 전송"}
               </button>
             </form>
           </motion.div>

@@ -2,12 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Users, Code2, TrendingUp } from "lucide-react";
-import { aboutDescription, aboutValues, stats } from "@/lib/data";
+import { Brain, Shield, Globe } from "lucide-react";
+import { visionDescription, visionValues, stats } from "@/lib/data";
 
-const iconMap = { Users, Code2, TrendingUp };
+const iconMap = { Brain, Shield, Globe } as const;
 
-function CountUp({ target, suffix }: { target: number; suffix: string }) {
+function CountUp({
+  target,
+  suffix,
+  prefix,
+}: {
+  target: number;
+  suffix: string;
+  prefix?: string;
+}) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
@@ -15,7 +23,6 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
   useEffect(() => {
     if (!isInView) return;
 
-    let start = 0;
     const duration = 1500;
     const startTime = performance.now();
 
@@ -23,8 +30,7 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      start = Math.round(eased * target);
-      setCount(start);
+      setCount(Math.round(eased * target));
       if (progress < 1) requestAnimationFrame(animate);
     }
 
@@ -33,6 +39,7 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
 
   return (
     <span ref={ref}>
+      {prefix}
       {count}
       {suffix}
     </span>
@@ -41,9 +48,8 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-24 bg-background-secondary md:py-32">
+    <section id="vision" className="py-24 bg-background-secondary md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -51,21 +57,20 @@ export function AboutSection() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <p className="mb-3 font-mono text-sm text-accent">// About</p>
+          <p className="mb-3 font-mono text-sm text-accent">// Vision</p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            자기소개
+            비전
           </h2>
         </motion.div>
 
         <div className="grid gap-16 md:grid-cols-2 md:items-start">
-          {/* Left — description */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            {aboutDescription.split("\n\n").map((paragraph, i) => (
+            {visionDescription.split("\n\n").map((paragraph, i) => (
               <p
                 key={i}
                 className="mb-4 text-base leading-relaxed text-foreground-secondary last:mb-0"
@@ -75,10 +80,10 @@ export function AboutSection() {
             ))}
           </motion.div>
 
-          {/* Right — value cards */}
           <div className="space-y-4">
-            {aboutValues.map((value, i) => {
-              const Icon = iconMap[value.icon];
+            {visionValues.map((value, i) => {
+              const Icon =
+                iconMap[value.icon as keyof typeof iconMap];
               return (
                 <motion.div
                   key={value.title}
@@ -103,18 +108,21 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-20 grid grid-cols-3 gap-8"
+          className="mt-20 grid grid-cols-2 gap-8 md:grid-cols-4"
         >
           {stats.map((stat) => (
             <div key={stat.label} className="text-center">
               <p className="text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
-                <CountUp target={stat.value} suffix={stat.suffix} />
+                <CountUp
+                  target={stat.value}
+                  suffix={stat.suffix}
+                  prefix={stat.prefix}
+                />
               </p>
               <p className="mt-2 text-sm text-foreground-secondary">
                 {stat.label}
